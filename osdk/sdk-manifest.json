@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-manabi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiManabi",
+  "ontologySha256": "809554f8c86a913267127d3099db8df592995699420a94618cff11fc262cb15f",
+  "ontologyMetadataSha256": "fd3fda4322bcc9a67a7e323799c9244628fd20909bd05870af7c3db087bebb8a",
+  "sdkTreeSha256": "361582a389580fa25c0ca54e801b5041eb195721b58c3c491e4026f813fa3b39",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "353a1077883ac9a308b2b1786af943d406fdcb059c64f8d785ef9e59ce000eaa"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a5e4d821f040bb5c6b9c26dee67dd8e1fe07e8f3b375d7ee12edaaf61ae3f3e6"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a8ff60645b90da064a38a4b0235a471d6314c00d750a8b75cd700dbe64b07e5a"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceCertPrepSession.ts",
+      "sha256": "ec3e260c141e5b1e44dd863bd96b72cdd35e868b5184890c7bab9aac24e33071"
+    },
+    {
+      "path": "sdk/ontology/actions/approvePublicationPlan.ts",
+      "sha256": "e757c285d659fca01e8404a573d53eacf9f75537fd0259becd25185902786ec0"
+    },
+    {
+      "path": "sdk/ontology/actions/closeLearnerSession.ts",
+      "sha256": "0a3179362b0a97cc8da0d14ead9f55178ffb7b0b4db7c8ead7978cfac313c7c1"
+    },
+    {
+      "path": "sdk/ontology/actions/issueSkillAttestation.ts",
+      "sha256": "bf5f75ddea1dc38d1ca0aebaf6bc54102b4e841764391f544ea8384ad06876e2"
+    },
+    {
+      "path": "sdk/ontology/actions/openLearnerSession.ts",
+      "sha256": "1916b3657df34a9cafe529ad6814f382dc8543663287f4d079da0a77011ba611"
+    },
+    {
+      "path": "sdk/ontology/actions/submitPublicationPlan.ts",
+      "sha256": "92f441ced35c5a28724b6bd198c37e1d8a565e9ac5e2318d846a0ec6c1a2971e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e07151261ba5719f04e9b2c852ee1a640e45d4e5bbc4ae22d61c3b0168bceae1"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4bf1b75115f8f8affdfd613fd3a00723868e6ec85a674da936088020986adeaa"
+    },
+    {
+      "path": "sdk/ontology/objects/CertPrepSession.ts",
+      "sha256": "5a5cd42cae4c65fd27c663c14a419f057ca26b989f05496925c27282df1bd748"
+    },
+    {
+      "path": "sdk/ontology/objects/CharterUnderstandingAttestation.ts",
+      "sha256": "2422686ffe8e0a57c431fdf66372c3b21cafcb053af73e7376120adcc22b09f8"
+    },
+    {
+      "path": "sdk/ontology/objects/CurriculumCell.ts",
+      "sha256": "312c48769fa84cb7d2826cfee9c7f223df2c255e1dcb50b6c40cb3fb928df0af"
+    },
+    {
+      "path": "sdk/ontology/objects/LearnerSession.ts",
+      "sha256": "badbcdc2ae752d87216f19c91f22779ed41d9b1b8d131fe59bc69db44b98f15c"
+    },
+    {
+      "path": "sdk/ontology/objects/SkillAttestation.ts",
+      "sha256": "fea2793d6178445e2e8b3cb62ce2df98e5f2a4c76d24e6485284c9bc6dc5bca4"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPublicationPlan.ts",
+      "sha256": "7724a83c714c62692aff962e6fb3b07c903e6993713fe72b043b847f87057722"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-manabi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.manabieducationontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-manabi")
+  (:iri-base "https://itonami.cloud/ns/manabi-education-ontology#")
+
+  (class :manabi-education-ontology/CurriculumCell
+    (:extends [:kotoba/Resource])
+    (:implements [:manabi-education-ontology/DomainGovernedArtifact])
+    (:primary-key :manabi-education-ontology/cellId)
+    (:required [:manabi-education-ontology/cellId :manabi-education-ontology/cellName :manabi-education-ontology/domainCategory :manabi-education-ontology/isActive :manabi-education-ontology/lastModified :manabi-education-ontology/charterAttestId])
+    (:invariant "A CurriculumCell must transition through declared -> active -> deprecated states; no session may be opened against a deprecated cell.")
+    (:meaning "governor"))
+
+  (class :manabi-education-ontology/LearnerSession
+    (:extends [:kotoba/Resource])
+    (:implements [:manabi-education-ontology/DomainGovernedArtifact])
+    (:primary-key :manabi-education-ontology/sessionId)
+    (:required [:manabi-education-ontology/sessionId :manabi-education-ontology/learnerDid :manabi-education-ontology/startedAt :manabi-education-ontology/endedAt :manabi-education-ontology/durationMinutes :manabi-education-ontology/completionStatus :manabi-education-ontology/cellId])
+    (:invariant "A LearnerSession must have startedAt <= endedAt, durationMinutes >= 0, and completionStatus must be one of {started, completed, abandoned}.")
+    (:meaning "validator"))
+
+  (class :manabi-education-ontology/SkillAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:manabi-education-ontology/DomainGovernedArtifact])
+    (:primary-key :manabi-education-ontology/attestationId)
+    (:required [:manabi-education-ontology/attestationId :manabi-education-ontology/learnerDid :manabi-education-ontology/skillDomain :manabi-education-ontology/masteryLevel :manabi-education-ontology/issuedAt :manabi-education-ontology/isVerified :manabi-education-ontology/sessionId])
+    (:invariant "A SkillAttestation must reference at least one completed LearnerSession as source evidence; isVerified cannot be true without passing domain")
+    (:meaning "provenance"))
+
+  (class :manabi-education-ontology/CertPrepSession
+    (:extends [:kotoba/Resource])
+    (:implements [:manabi-education-ontology/DomainGovernedArtifact])
+    (:primary-key :manabi-education-ontology/prepSessionId)
+    (:required [:manabi-education-ontology/prepSessionId :manabi-education-ontology/learnerDid :manabi-education-ontology/targetCertType :manabi-education-ontology/domainReviewCompleted :manabi-education-ontology/practiceQuestionsCompleted :manabi-education-ontology/selfAssessmentScore :manabi-education-ontology/cellId])
+    (:invariant "A SocialPublicationPlan cannot reach published state unless both privacyGatePassed and antiAddictionGatePassed are true.")
+    (:meaning "safety"))
+
+  (class :manabi-education-ontology/SocialPublicationPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:manabi-education-ontology/DomainGovernedArtifact])
+    (:primary-key :manabi-education-ontology/planId)
+    (:required [:manabi-education-ontology/planId :manabi-education-ontology/learnerDid :manabi-education-ontology/artifactType :manabi-education-ontology/currentState :manabi-education-ontology/privacyGatePassed :manabi-education-ontology/antiAddictionGatePassed :manabi-education-ontology/sessionId])
+    (:invariant "A CharterUnderstandingAttestation with isCurrent=false must be re-attested before any cert-prep session referencing the civics_charter cell")
+    (:meaning "currency"))
+
+  (class :manabi-education-ontology/CharterUnderstandingAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:manabi-education-ontology/DomainGovernedArtifact])
+    (:primary-key :manabi-education-ontology/charterAttestId)
+    (:required [:manabi-education-ontology/charterAttestId :manabi-education-ontology/learnerDid :manabi-education-ontology/charterVersion :manabi-education-ontology/understoodAt :manabi-education-ontology/isCurrent])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An attestation that a learner has understood the civics charter, conforming to the charterUnderstandingAttestation lexicon."))
+
+  (relation :manabi-education-ontology/cellContainsSession
+    (:from :manabi-education-ontology/CurriculumCell)
+    (:to :manabi-education-ontology/LearnerSession)
+    (:foreign-key :manabi-education-ontology/cellId))
+
+  (relation :manabi-education-ontology/sessionProducesAttestation
+    (:from :manabi-education-ontology/LearnerSession)
+    (:to :manabi-education-ontology/SkillAttestation)
+    (:foreign-key :manabi-education-ontology/sessionId))
+
+  (relation :manabi-education-ontology/cellGovernsCertPrep
+    (:from :manabi-education-ontology/CurriculumCell)
+    (:to :manabi-education-ontology/CertPrepSession)
+    (:foreign-key :manabi-education-ontology/cellId))
+
+  (relation :manabi-education-ontology/sessionFeedsPublication
+    (:from :manabi-education-ontology/LearnerSession)
+    (:to :manabi-education-ontology/SocialPublicationPlan)
+    (:foreign-key :manabi-education-ontology/sessionId))
+
+  (relation :manabi-education-ontology/charterAttestationSupportsCell
+    (:from :manabi-education-ontology/CharterUnderstandingAttestation)
+    (:to :manabi-education-ontology/CurriculumCell)
+    (:foreign-key :manabi-education-ontology/charterAttestId))
+
+  (action :manabi-education-ontology/open-learner-session
+    (:target :manabi-education-ontology/LearnerSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Opens a new learner session within a curriculum cell, recording start time and learner DID."))
+
+  (action :manabi-education-ontology/close-learner-session
+    (:target :manabi-education-ontology/LearnerSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Closes an active learner session, computing duration and setting completion status."))
+
+  (action :manabi-education-ontology/issue-skill-attestation
+    (:target :manabi-education-ontology/SkillAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a new skill attestation for a learner based on completed session evidence."))
+
+  (action :manabi-education-ontology/advance-cert-prep-session
+    (:target :manabi-education-ontology/CertPrepSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances a certificate preparation session through its sub-cells (domain review, practice, self-assessment)."))
+
+  (action :manabi-education-ontology/submit-publication-plan
+    (:target :manabi-education-ontology/SocialPublicationPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a social publication plan for review, transitioning state from draft to pending_review."))
+
+  (action :manabi-education-ontology/approve-publication-plan
+    (:target :manabi-education-ontology/SocialPublicationPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a publication plan after privacy and anti-addiction gates are cleared."))
+
+)
