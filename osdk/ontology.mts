@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-manabi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,24 @@ export const objCurriculumCell = defineObject({
   apiName: "CurriculumCell",
   displayName: "Curriculum Cell",
   pluralDisplayName: "Curriculum Cells",
-  description: "A self-contained learning domain (literacy, numeracy, civics, vocational, lifelong inquiry, cert-prep) governed by a cell declaration in contracts/cells/.",
+  description: "A self-contained learning domain (literacy, numeracy, civics, vocational, lifelong inquiry) within the manabi education actor.",
   primaryKeyPropertyApiName: "cellId",
   titlePropertyApiName: "cellId",
   implementsInterfaces: interfaceMapping,
   properties: {
     cellId: str(),
     cellName: str(),
-    domainCategory: str(),
+    cellCategory: str(),
     isActive: bool(),
     lastModified: ts(),
-    charterAttestId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    charterAttestationId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,7 +155,7 @@ export const objLearnerSession = defineObject({
   apiName: "LearnerSession",
   displayName: "Learner Session",
   pluralDisplayName: "Learner Sessions",
-  description: "A time-bounded learning interaction within a curriculum cell, tracked via learningSessionAttestation lexicon.",
+  description: "A time-bounded learning session opened by a learner within a curriculum cell, tracking progress and engagement.",
   primaryKeyPropertyApiName: "sessionId",
   titlePropertyApiName: "sessionId",
   implementsInterfaces: interfaceMapping,
@@ -116,14 +163,17 @@ export const objLearnerSession = defineObject({
     sessionId: str(),
     learnerDid: str(),
     startedAt: ts(),
-    endedAt: ts(),
-    durationMinutes: int(),
-    completionStatus: str(),
+    closedAt: ts(),
+    engagementScore: dbl(),
+    isCompleted: bool(),
     cellId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,22 +183,23 @@ export const objSkillAttestation = defineObject({
   apiName: "SkillAttestation",
   displayName: "Skill Attestation",
   pluralDisplayName: "Skill Attestations",
-  description: "A verified attestation of skill mastery within a domain, conforming to the skillAttestation lexicon.",
+  description: "A cryptographically verifiable attestation of a specific skill mastered by a learner, issued upon session completion.",
   primaryKeyPropertyApiName: "attestationId",
   titlePropertyApiName: "attestationId",
   implementsInterfaces: interfaceMapping,
   properties: {
     attestationId: str(),
-    learnerDid: str(),
-    skillDomain: str(),
-    masteryLevel: str(),
+    skillName: str(),
+    proficiencyLevel: str(),
     issuedAt: ts(),
-    isVerified: bool(),
     sessionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,22 +209,24 @@ export const objCertPrepSession = defineObject({
   apiName: "CertPrepSession",
   displayName: "Certificate Preparation Session",
   pluralDisplayName: "Certificate Preparation Sessions",
-  description: "A scaffolded session for certificate preparation, encompassing domain review, personal material import, practice questions, and self-assessment.",
+  description: "A structured session for preparing a learner toward a formal certification, including self-assessment, practice, and domain review phases.",
   primaryKeyPropertyApiName: "prepSessionId",
   titlePropertyApiName: "prepSessionId",
   implementsInterfaces: interfaceMapping,
   properties: {
     prepSessionId: str(),
-    learnerDid: str(),
-    targetCertType: str(),
-    domainReviewCompleted: bool(),
-    practiceQuestionsCompleted: int(),
-    selfAssessmentScore: dbl(),
-    cellId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    targetCertification: str(),
+    currentPhase: str(),
+    startedAt: ts(),
+    isReadyForReview: bool(),
+    sessionId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -183,22 +236,23 @@ export const objSocialPublicationPlan = defineObject({
   apiName: "SocialPublicationPlan",
   displayName: "Social Publication Plan",
   pluralDisplayName: "Social Publication Plans",
-  description: "A state machine for planning and gating social publication of learning artifacts, subject to privacy and anti-addiction review.",
+  description: "A governance-gated plan for publishing learner achievements or curriculum content to social channels, subject to privacy and review gates.",
   primaryKeyPropertyApiName: "planId",
   titlePropertyApiName: "planId",
   implementsInterfaces: interfaceMapping,
   properties: {
     planId: str(),
-    learnerDid: str(),
-    artifactType: str(),
-    currentState: str(),
-    privacyGatePassed: bool(),
-    antiAddictionGatePassed: bool(),
-    sessionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    plannedContent: str(),
+    submittedAt: ts(),
+    approvedAt: ts(),
+    prepSessionId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,20 +262,23 @@ export const objCharterUnderstandingAttestation = defineObject({
   apiName: "CharterUnderstandingAttestation",
   displayName: "Charter Understanding Attestation",
   pluralDisplayName: "Charter Understanding Attestations",
-  description: "An attestation that a learner has understood the civics charter, conforming to the charterUnderstandingAttestation lexicon.",
-  primaryKeyPropertyApiName: "charterAttestId",
-  titlePropertyApiName: "charterAttestId",
+  description: "An attestation that a learner has read and understood the civics charter governing the education actor.",
+  primaryKeyPropertyApiName: "charterAttestationId",
+  titlePropertyApiName: "charterAttestationId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    charterAttestId: str(),
+    charterAttestationId: str(),
     learnerDid: str(),
     charterVersion: str(),
-    understoodAt: ts(),
-    isCurrent: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    attestedAt: ts(),
+    isValid: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -250,8 +307,8 @@ export const linkCellContainsSession = defineLink({
   manyForeignKeyProperty: "cellId",
 });
 
-export const linkSessionProducesAttestation = defineLink({
-  apiName: "sessionProducesAttestation",
+export const linkSessionYieldsAttestation = defineLink({
+  apiName: "sessionYieldsAttestation",
   one: {
     object: objLearnerSession,
     metadata: {
@@ -273,10 +330,10 @@ export const linkSessionProducesAttestation = defineLink({
   manyForeignKeyProperty: "sessionId",
 });
 
-export const linkCellGovernsCertPrep = defineLink({
-  apiName: "cellGovernsCertPrep",
+export const linkSessionFeedsCertPrep = defineLink({
+  apiName: "sessionFeedsCertPrep",
   one: {
-    object: objCurriculumCell,
+    object: objLearnerSession,
     metadata: {
       apiName: "prepSessions",
       displayName: "prepSessions",
@@ -287,19 +344,19 @@ export const linkCellGovernsCertPrep = defineLink({
   toMany: {
     object: objCertPrepSession,
     metadata: {
-      apiName: "governingCell",
-      displayName: "governingCell",
-      pluralDisplayName: "governingCell",
+      apiName: "sourceSession",
+      displayName: "sourceSession",
+      pluralDisplayName: "sourceSession",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "cellId",
+  manyForeignKeyProperty: "sessionId",
 });
 
-export const linkSessionFeedsPublication = defineLink({
-  apiName: "sessionFeedsPublication",
+export const linkCertPrepTriggersPublication = defineLink({
+  apiName: "certPrepTriggersPublication",
   one: {
-    object: objLearnerSession,
+    object: objCertPrepSession,
     metadata: {
       apiName: "publicationPlans",
       displayName: "publicationPlans",
@@ -310,49 +367,95 @@ export const linkSessionFeedsPublication = defineLink({
   toMany: {
     object: objSocialPublicationPlan,
     metadata: {
-      apiName: "sourceSession",
-      displayName: "sourceSession",
-      pluralDisplayName: "sourceSession",
+      apiName: "prepSession",
+      displayName: "prepSession",
+      pluralDisplayName: "prepSession",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sessionId",
+  manyForeignKeyProperty: "prepSessionId",
 });
 
-export const linkCharterAttestationSupportsCell = defineLink({
-  apiName: "charterAttestationSupportsCell",
+export const linkCharterGatesCellAccess = defineLink({
+  apiName: "charterGatesCellAccess",
   one: {
     object: objCharterUnderstandingAttestation,
     metadata: {
-      apiName: "supportedCells",
-      displayName: "supportedCells",
-      pluralDisplayName: "supportedCells",
+      apiName: "gatedCells",
+      displayName: "gatedCells",
+      pluralDisplayName: "gatedCells",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objCurriculumCell,
     metadata: {
-      apiName: "attestation",
-      displayName: "attestation",
-      pluralDisplayName: "attestation",
+      apiName: "gatingAttestation",
+      displayName: "gatingAttestation",
+      pluralDisplayName: "gatingAttestation",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "charterAttestId",
+  manyForeignKeyProperty: "charterAttestationId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "manabiEducationOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "manabiEducationOntologyGovernedRecords",
+      displayName: "manabiEducationOntologyGovernedRecords",
+      pluralDisplayName: "manabiEducationOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCurriculumCell,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "manabiEducationOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "manabiEducationOntologyDomainItems",
+      displayName: "manabiEducationOntologyDomainItems",
+      pluralDisplayName: "manabiEducationOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCurriculumCell,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionOpenLearnerSession = defineCreateObjectAction({
   objectType: objLearnerSession,
   apiName: "open-learner-session",
   displayName: "Open Learner Session",
-  description: "Opens a new learner session within a curriculum cell, recording start time and learner DID.",
+  description: "Opens a new learner session within a curriculum cell, recording start time and learner identity.",
   status: "active",
   parameterConfiguration: {
     sessionId: reqStr(),
     learnerDid: reqStr(),
     startedAt: reqTs(),
-    endedAt: reqTs(),
+    closedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -365,13 +468,13 @@ export const actionCloseLearnerSession = defineCreateObjectAction({
   objectType: objLearnerSession,
   apiName: "close-learner-session",
   displayName: "Close Learner Session",
-  description: "Closes an active learner session, computing duration and setting completion status.",
+  description: "Closes an active learner session, computing engagement score and marking completion status.",
   status: "active",
   parameterConfiguration: {
     sessionId: reqStr(),
     learnerDid: reqStr(),
     startedAt: reqTs(),
-    endedAt: reqTs(),
+    closedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -384,32 +487,13 @@ export const actionIssueSkillAttestation = defineCreateObjectAction({
   objectType: objSkillAttestation,
   apiName: "issue-skill-attestation",
   displayName: "Issue Skill Attestation",
-  description: "Issues a new skill attestation for a learner based on completed session evidence.",
+  description: "Issues a skill attestation for a learner upon successful completion of a learning session.",
   status: "active",
   parameterConfiguration: {
     attestationId: reqStr(),
-    learnerDid: reqStr(),
-    skillDomain: reqStr(),
-    masteryLevel: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAdvanceCertPrepSession = defineCreateObjectAction({
-  objectType: objCertPrepSession,
-  apiName: "advance-cert-prep-session",
-  displayName: "Advance Certificate Prep Session",
-  description: "Advances a certificate preparation session through its sub-cells (domain review, practice, self-assessment).",
-  status: "active",
-  parameterConfiguration: {
-    prepSessionId: reqStr(),
-    learnerDid: reqStr(),
-    targetCertType: reqStr(),
-    domainReviewCompleted: reqBool(),
+    skillName: reqStr(),
+    proficiencyLevel: reqStr(),
+    issuedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -422,13 +506,13 @@ export const actionSubmitPublicationPlan = defineCreateObjectAction({
   objectType: objSocialPublicationPlan,
   apiName: "submit-publication-plan",
   displayName: "Submit Publication Plan",
-  description: "Submits a social publication plan for review, transitioning state from draft to pending_review.",
+  description: "Submits a social publication plan for governance review, recording submission timestamp.",
   status: "active",
   parameterConfiguration: {
     planId: reqStr(),
-    learnerDid: reqStr(),
-    artifactType: reqStr(),
-    currentState: reqStr(),
+    plannedContent: reqStr(),
+    submittedAt: reqTs(),
+    approvedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -441,13 +525,32 @@ export const actionApprovePublicationPlan = defineCreateObjectAction({
   objectType: objSocialPublicationPlan,
   apiName: "approve-publication-plan",
   displayName: "Approve Publication Plan",
-  description: "Approves a publication plan after privacy and anti-addiction gates are cleared.",
+  description: "Approves a submitted publication plan after privacy and egress gate checks.",
   status: "active",
   parameterConfiguration: {
     planId: reqStr(),
-    learnerDid: reqStr(),
-    artifactType: reqStr(),
-    currentState: reqStr(),
+    plannedContent: reqStr(),
+    submittedAt: reqTs(),
+    approvedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionAdvanceCertPrepSession = defineCreateObjectAction({
+  objectType: objCertPrepSession,
+  apiName: "advance-cert-prep-session",
+  displayName: "Advance Certificate Prep Session",
+  description: "Advances a certificate preparation session to the next phase (self-assessment → practice → personal-material → domain-review).",
+  status: "active",
+  parameterConfiguration: {
+    prepSessionId: reqStr(),
+    targetCertification: reqStr(),
+    currentPhase: reqStr(),
+    startedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

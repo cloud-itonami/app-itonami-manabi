@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CurriculumCell } from './CurriculumCell.js';
+import type { LearnerSession } from './LearnerSession.js';
+import type { SocialPublicationPlan } from './SocialPublicationPlan.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +18,34 @@ import type {
 
 export namespace CertPrepSession {
   export type PropertyKeys =
-    | 'cellId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'domainReviewCompleted'
+    | 'currentPhase'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'learnerDid'
-    | 'practiceQuestionsCompleted'
+    | 'isReadyForReview'
+    | 'ontologyVerificationState'
     | 'prepSessionId'
-    | 'selfAssessmentScore'
-    | 'targetCertType'
+    | 'repositoryAnchorId'
+    | 'sessionId'
+    | 'startedAt'
+    | 'targetCertification'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingCell: $SingleLinkAccessor<CurriculumCell>;
+    readonly publicationPlans: SocialPublicationPlan.ObjectSet;
+    readonly sourceSession: $SingleLinkAccessor<LearnerSession>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +55,9 @@ export namespace CertPrepSession {
     /**
      *   property status: active
      *
-     *   display name: 'DomainReviewCompleted'
+     *   display name: 'CurrentPhase'
      */
-    readonly domainReviewCompleted: $PropType['boolean'] | undefined;
+    readonly currentPhase: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +79,15 @@ export namespace CertPrepSession {
     /**
      *   property status: active
      *
-     *   display name: 'LearnerDid'
+     *   display name: 'IsReadyForReview'
      */
-    readonly learnerDid: $PropType['string'] | undefined;
+    readonly isReadyForReview: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PracticeQuestionsCompleted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly practiceQuestionsCompleted: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +97,27 @@ export namespace CertPrepSession {
     /**
      *   property status: active
      *
-     *   display name: 'SelfAssessmentScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly selfAssessmentScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetCertType'
+     *   display name: 'SessionId'
      */
-    readonly targetCertType: $PropType['string'] | undefined;
+    readonly sessionId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetCertification'
+     */
+    readonly targetCertification: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +160,7 @@ export interface CertPrepSession extends $ObjectTypeDefinition {
     strictProps: CertPrepSession.StrictProps;
     requiredProps: 'prepSessionId';
     apiName: 'CertPrepSession';
-    description: 'A scaffolded session for certificate preparation, encompassing domain review, personal material import, practice questions, and self-assessment.';
+    description: 'A structured session for preparing a learner toward a formal certification, including self-assessment, practice, and domain review phases.';
     displayName: 'Certificate Preparation Session';
     icon: {
       type: 'blueprint';
@@ -153,13 +169,14 @@ export interface CertPrepSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingCell: $ObjectMetadata.Link<CurriculumCell, false>;
+      publicationPlans: $ObjectMetadata.Link<SocialPublicationPlan, true>;
+      sourceSession: $ObjectMetadata.Link<LearnerSession, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'prepSessionId';
@@ -168,9 +185,9 @@ export interface CertPrepSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CellId'
+       *   display name: 'CanonicalTargetId'
        */
-      cellId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +197,9 @@ export interface CertPrepSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DomainReviewCompleted'
+       *   display name: 'CurrentPhase'
        */
-      domainReviewCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      currentPhase: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,15 +221,15 @@ export interface CertPrepSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LearnerDid'
+       *   display name: 'IsReadyForReview'
        */
-      learnerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      isReadyForReview: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PracticeQuestionsCompleted'
+       *   display name: 'OntologyVerificationState'
        */
-      practiceQuestionsCompleted: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +239,27 @@ export interface CertPrepSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SelfAssessmentScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      selfAssessmentScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetCertType'
+       *   display name: 'SessionId'
        */
-      targetCertType: $PropertyDef<'string', 'nullable', 'single'>;
+      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetCertification'
+       */
+      targetCertification: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

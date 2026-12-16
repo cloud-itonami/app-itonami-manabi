@@ -17,29 +17,44 @@ import type {
 
 export namespace CharterUnderstandingAttestation {
   export type PropertyKeys =
-    | 'charterAttestId'
+    | 'attestedAt'
+    | 'canonicalTargetId'
+    | 'charterAttestationId'
     | 'charterVersion'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCurrent'
+    | 'isValid'
     | 'learnerDid'
-    | 'understoodAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly supportedCells: CurriculumCell.ObjectSet;
+    readonly gatedCells: CurriculumCell.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CharterAttestId'
+     *   display name: 'AttestedAt'
      */
-    readonly charterAttestId: $PropType['string'];
+    readonly attestedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CharterAttestationId'
+     */
+    readonly charterAttestationId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -73,9 +88,9 @@ export namespace CharterUnderstandingAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsCurrent'
+     *   display name: 'IsValid'
      */
-    readonly isCurrent: $PropType['boolean'] | undefined;
+    readonly isValid: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +100,15 @@ export namespace CharterUnderstandingAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'UnderstoodAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly understoodAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,16 +145,16 @@ export interface CharterUnderstandingAttestation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CharterUnderstandingAttestation';
-  primaryKeyApiName: 'charterAttestId';
+  primaryKeyApiName: 'charterAttestationId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CharterUnderstandingAttestation.ObjectSet;
     props: CharterUnderstandingAttestation.Props;
     linksType: CharterUnderstandingAttestation.Links;
     strictProps: CharterUnderstandingAttestation.StrictProps;
-    requiredProps: 'charterAttestId';
+    requiredProps: 'charterAttestationId';
     apiName: 'CharterUnderstandingAttestation';
-    description: 'An attestation that a learner has understood the civics charter, conforming to the charterUnderstandingAttestation lexicon.';
+    description: 'An attestation that a learner has read and understood the civics charter governing the education actor.';
     displayName: 'Charter Understanding Attestation';
     icon: {
       type: 'blueprint';
@@ -142,24 +163,36 @@ export interface CharterUnderstandingAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportedCells: $ObjectMetadata.Link<CurriculumCell, true>;
+      gatedCells: $ObjectMetadata.Link<CurriculumCell, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'charterAttestId';
+    primaryKeyApiName: 'charterAttestationId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CharterAttestId'
+       *   display name: 'AttestedAt'
        */
-      charterAttestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      attestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CharterAttestationId'
+       */
+      charterAttestationId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +226,9 @@ export interface CharterUnderstandingAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCurrent'
+       *   display name: 'IsValid'
        */
-      isCurrent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +238,15 @@ export interface CharterUnderstandingAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UnderstoodAt'
+       *   display name: 'OntologyVerificationState'
        */
-      understoodAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +262,7 @@ export interface CharterUnderstandingAttestation extends $ObjectTypeDefinition {
     };
     rid: 'ri.CharterUnderstandingAttestation';
     status: 'ACTIVE';
-    titleProperty: 'charterAttestId';
+    titleProperty: 'charterAttestationId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +272,7 @@ export const CharterUnderstandingAttestation = {
   type: 'object',
   apiName: 'CharterUnderstandingAttestation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'charterAttestId',
+  primaryKeyApiName: 'charterAttestationId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CharterUnderstandingAttestation',
