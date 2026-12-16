@@ -18,16 +18,17 @@ import type {
 export namespace SkillAttestation {
   export type PropertyKeys =
     | 'attestationId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'issuedAt'
-    | 'isVerified'
-    | 'learnerDid'
-    | 'masteryLevel'
+    | 'ontologyVerificationState'
+    | 'proficiencyLevel'
+    | 'repositoryAnchorId'
     | 'sessionId'
-    | 'skillDomain'
+    | 'skillName'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -42,6 +43,12 @@ export namespace SkillAttestation {
      *   display name: 'AttestationId'
      */
     readonly attestationId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +82,21 @@ export namespace SkillAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LearnerDid'
+     *   display name: 'ProficiencyLevel'
      */
-    readonly learnerDid: $PropType['string'] | undefined;
+    readonly proficiencyLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MasteryLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly masteryLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +106,9 @@ export namespace SkillAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'SkillDomain'
+     *   display name: 'SkillName'
      */
-    readonly skillDomain: $PropType['string'] | undefined;
+    readonly skillName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +151,7 @@ export interface SkillAttestation extends $ObjectTypeDefinition {
     strictProps: SkillAttestation.StrictProps;
     requiredProps: 'attestationId';
     apiName: 'SkillAttestation';
-    description: 'A verified attestation of skill mastery within a domain, conforming to the skillAttestation lexicon.';
+    description: 'A cryptographically verifiable attestation of a specific skill mastered by a learner, issued upon session completion.';
     displayName: 'Skill Attestation';
     icon: {
       type: 'blueprint';
@@ -153,10 +160,10 @@ export interface SkillAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       sourceSession: $ObjectMetadata.Link<LearnerSession, false>;
@@ -171,6 +178,12 @@ export interface SkillAttestation extends $ObjectTypeDefinition {
        *   display name: 'AttestationId'
        */
       attestationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,21 +217,21 @@ export interface SkillAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LearnerDid'
+       *   display name: 'ProficiencyLevel'
        */
-      learnerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      proficiencyLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MasteryLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      masteryLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +241,9 @@ export interface SkillAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SkillDomain'
+       *   display name: 'SkillName'
        */
-      skillDomain: $PropertyDef<'string', 'nullable', 'single'>;
+      skillName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

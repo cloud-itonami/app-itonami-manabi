@@ -3,7 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CurriculumCell } from './CurriculumCell.js';
 import type { SkillAttestation } from './SkillAttestation.js';
-import type { SocialPublicationPlan } from './SocialPublicationPlan.js';
+import type { CertPrepSession } from './CertPrepSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,15 +19,18 @@ import type {
 
 export namespace LearnerSession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'cellId'
-    | 'completionStatus'
+    | 'closedAt'
     | 'createdAt'
-    | 'durationMinutes'
     | 'egressPermitted'
-    | 'endedAt'
+    | 'engagementScore'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isCompleted'
     | 'learnerDid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sessionId'
     | 'startedAt'
     | 'updatedAt'
@@ -36,10 +39,16 @@ export namespace LearnerSession {
   export interface Links {
     readonly attestations: SkillAttestation.ObjectSet;
     readonly cell: $SingleLinkAccessor<CurriculumCell>;
-    readonly publicationPlans: SocialPublicationPlan.ObjectSet;
+    readonly prepSessions: CertPrepSession.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,9 +58,9 @@ export namespace LearnerSession {
     /**
      *   property status: active
      *
-     *   display name: 'CompletionStatus'
+     *   display name: 'ClosedAt'
      */
-    readonly completionStatus: $PropType['string'] | undefined;
+    readonly closedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -61,21 +70,15 @@ export namespace LearnerSession {
     /**
      *   property status: active
      *
-     *   display name: 'DurationMinutes'
-     */
-    readonly durationMinutes: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EndedAt'
+     *   display name: 'EngagementScore'
      */
-    readonly endedAt: $PropType['timestamp'] | undefined;
+    readonly engagementScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -91,9 +94,27 @@ export namespace LearnerSession {
     /**
      *   property status: active
      *
+     *   display name: 'IsCompleted'
+     */
+    readonly isCompleted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'LearnerDid'
      */
     readonly learnerDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +169,7 @@ export interface LearnerSession extends $ObjectTypeDefinition {
     strictProps: LearnerSession.StrictProps;
     requiredProps: 'sessionId';
     apiName: 'LearnerSession';
-    description: 'A time-bounded learning interaction within a curriculum cell, tracked via learningSessionAttestation lexicon.';
+    description: 'A time-bounded learning session opened by a learner within a curriculum cell, tracking progress and engagement.';
     displayName: 'Learner Session';
     icon: {
       type: 'blueprint';
@@ -157,20 +178,26 @@ export interface LearnerSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       attestations: $ObjectMetadata.Link<SkillAttestation, true>;
       cell: $ObjectMetadata.Link<CurriculumCell, false>;
-      publicationPlans: $ObjectMetadata.Link<SocialPublicationPlan, true>;
+      prepSessions: $ObjectMetadata.Link<CertPrepSession, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'sessionId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +207,9 @@ export interface LearnerSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompletionStatus'
+       *   display name: 'ClosedAt'
        */
-      completionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      closedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,21 +219,15 @@ export interface LearnerSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DurationMinutes'
-       */
-      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EndedAt'
+       *   display name: 'EngagementScore'
        */
-      endedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      engagementScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,9 +243,27 @@ export interface LearnerSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsCompleted'
+       */
+      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'LearnerDid'
        */
       learnerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

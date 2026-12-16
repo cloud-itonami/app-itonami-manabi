@@ -2,7 +2,7 @@
   "actionTypes": {
     "advance-cert-prep-session": {
       "apiName": "advance-cert-prep-session",
-      "description": "Advances a certificate preparation session through its sub-cells (domain review, practice, self-assessment).",
+      "description": "Advances a certificate preparation session to the next phase (self-assessment → practice → personal-material → domain-review).",
       "displayName": "Advance Certificate Prep Session",
       "operations": [
         {
@@ -11,12 +11,12 @@
         }
       ],
       "parameters": {
-        "cellId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -29,12 +29,12 @@
           "required": true,
           "typeClasses": []
         },
-        "domainReviewCompleted": {
+        "currentPhase": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "DomainReviewCompleted",
+          "displayName": "CurrentPhase",
           "required": true,
           "typeClasses": []
         },
@@ -109,21 +109,21 @@
             }
           }
         },
-        "learnerDid": {
+        "isReadyForReview": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsReadyForReview",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LearnerDid",
-          "required": true,
-          "typeClasses": []
-        },
-        "practiceQuestionsCompleted": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PracticeQuestionsCompleted",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -136,21 +136,39 @@
           "required": true,
           "typeClasses": []
         },
-        "selfAssessmentScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "SelfAssessmentScore",
-          "required": false,
-          "typeClasses": []
-        },
-        "targetCertType": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetCertType",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionId",
+          "required": false,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetCertification": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetCertification",
           "required": true,
           "typeClasses": []
         },
@@ -178,7 +196,7 @@
     },
     "approve-publication-plan": {
       "apiName": "approve-publication-plan",
-      "description": "Approves a publication plan after privacy and anti-addiction gates are cleared.",
+      "description": "Approves a submitted publication plan after privacy and egress gate checks.",
       "displayName": "Approve Publication Plan",
       "operations": [
         {
@@ -187,22 +205,22 @@
         }
       ],
       "parameters": {
-        "antiAddictionGatePassed": {
+        "approvedAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "AntiAddictionGatePassed",
-          "required": false,
+          "displayName": "ApprovedAt",
+          "required": true,
           "typeClasses": []
         },
-        "artifactType": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactType",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -211,15 +229,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "currentState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CurrentState",
           "required": true,
           "typeClasses": []
         },
@@ -294,13 +303,13 @@
             }
           }
         },
-        "learnerDid": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LearnerDid",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "planId": {
@@ -312,22 +321,40 @@
           "required": true,
           "typeClasses": []
         },
-        "privacyGatePassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "PrivacyGatePassed",
-          "required": false,
-          "typeClasses": []
-        },
-        "sessionId": {
+        "plannedContent": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionId",
+          "displayName": "PlannedContent",
+          "required": true,
+          "typeClasses": []
+        },
+        "prepSessionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PrepSessionId",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedAt",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -354,7 +381,7 @@
     },
     "close-learner-session": {
       "apiName": "close-learner-session",
-      "description": "Closes an active learner session, computing duration and setting completion status.",
+      "description": "Closes an active learner session, computing engagement score and marking completion status.",
       "displayName": "Close Learner Session",
       "operations": [
         {
@@ -363,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "cellId": {
           "dataType": {
             "type": "string"
@@ -372,13 +408,13 @@
           "required": false,
           "typeClasses": []
         },
-        "completionStatus": {
+        "closedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "CompletionStatus",
-          "required": false,
+          "displayName": "ClosedAt",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -390,15 +426,6 @@
           "required": true,
           "typeClasses": []
         },
-        "durationMinutes": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DurationMinutes",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -408,13 +435,13 @@
           "required": true,
           "typeClasses": []
         },
-        "endedAt": {
+        "engagementScore": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "EndedAt",
-          "required": true,
+          "displayName": "EngagementScore",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -479,6 +506,15 @@
             }
           }
         },
+        "isCompleted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCompleted",
+          "required": false,
+          "typeClasses": []
+        },
         "learnerDid": {
           "dataType": {
             "type": "string"
@@ -486,6 +522,24 @@
           "description": "",
           "displayName": "LearnerDid",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sessionId": {
@@ -530,7 +584,7 @@
     },
     "issue-skill-attestation": {
       "apiName": "issue-skill-attestation",
-      "description": "Issues a new skill attestation for a learner based on completed session evidence.",
+      "description": "Issues a skill attestation for a learner upon successful completion of a learning session.",
       "displayName": "Issue Skill Attestation",
       "operations": [
         {
@@ -546,6 +600,15 @@
           "description": "",
           "displayName": "AttestationId",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -628,40 +691,40 @@
             }
           }
         },
-        "isVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsVerified",
-          "required": false,
-          "typeClasses": []
-        },
         "issuedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "IssuedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "learnerDid": {
+        "proficiencyLevel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LearnerDid",
+          "displayName": "ProficiencyLevel",
           "required": true,
           "typeClasses": []
         },
-        "masteryLevel": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MasteryLevel",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sessionId": {
@@ -673,12 +736,12 @@
           "required": false,
           "typeClasses": []
         },
-        "skillDomain": {
+        "skillName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SkillDomain",
+          "displayName": "SkillName",
           "required": true,
           "typeClasses": []
         },
@@ -706,7 +769,7 @@
     },
     "open-learner-session": {
       "apiName": "open-learner-session",
-      "description": "Opens a new learner session within a curriculum cell, recording start time and learner DID.",
+      "description": "Opens a new learner session within a curriculum cell, recording start time and learner identity.",
       "displayName": "Open Learner Session",
       "operations": [
         {
@@ -715,6 +778,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "cellId": {
           "dataType": {
             "type": "string"
@@ -724,13 +796,13 @@
           "required": false,
           "typeClasses": []
         },
-        "completionStatus": {
+        "closedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "CompletionStatus",
-          "required": false,
+          "displayName": "ClosedAt",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -742,15 +814,6 @@
           "required": true,
           "typeClasses": []
         },
-        "durationMinutes": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DurationMinutes",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -760,13 +823,13 @@
           "required": true,
           "typeClasses": []
         },
-        "endedAt": {
+        "engagementScore": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "EndedAt",
-          "required": true,
+          "displayName": "EngagementScore",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -831,6 +894,15 @@
             }
           }
         },
+        "isCompleted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCompleted",
+          "required": false,
+          "typeClasses": []
+        },
         "learnerDid": {
           "dataType": {
             "type": "string"
@@ -838,6 +910,24 @@
           "description": "",
           "displayName": "LearnerDid",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sessionId": {
@@ -882,7 +972,7 @@
     },
     "submit-publication-plan": {
       "apiName": "submit-publication-plan",
-      "description": "Submits a social publication plan for review, transitioning state from draft to pending_review.",
+      "description": "Submits a social publication plan for governance review, recording submission timestamp.",
       "displayName": "Submit Publication Plan",
       "operations": [
         {
@@ -891,22 +981,22 @@
         }
       ],
       "parameters": {
-        "antiAddictionGatePassed": {
+        "approvedAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "AntiAddictionGatePassed",
-          "required": false,
+          "displayName": "ApprovedAt",
+          "required": true,
           "typeClasses": []
         },
-        "artifactType": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactType",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -915,15 +1005,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "currentState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CurrentState",
           "required": true,
           "typeClasses": []
         },
@@ -998,13 +1079,13 @@
             }
           }
         },
-        "learnerDid": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LearnerDid",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "planId": {
@@ -1016,22 +1097,40 @@
           "required": true,
           "typeClasses": []
         },
-        "privacyGatePassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "PrivacyGatePassed",
-          "required": false,
-          "typeClasses": []
-        },
-        "sessionId": {
+        "plannedContent": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionId",
+          "displayName": "PlannedContent",
+          "required": true,
+          "typeClasses": []
+        },
+        "prepSessionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PrepSessionId",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedAt",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1059,117 +1158,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-manabi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CertPrepSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1178,12 +1269,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "governingCell",
+          "apiName": "sourceSession",
           "cardinality": "ONE",
-          "displayName": "governingCell",
-          "foreignKeyPropertyApiName": "cellId",
-          "linkTypeRid": "ri.CurriculumCell.cell-governs-cert-prep.CertPrepSession",
-          "objectTypeApiName": "CurriculumCell",
+          "displayName": "sourceSession",
+          "foreignKeyPropertyApiName": "sessionId",
+          "linkTypeRid": "ri.LearnerSession.session-feeds-cert-prep.CertPrepSession",
+          "objectTypeApiName": "LearnerSession",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "publicationPlans",
+          "cardinality": "MANY",
+          "displayName": "publicationPlans",
+          "linkTypeRid": "ri.CertPrepSession.cert-prep-triggers-publication.SocialPublicationPlan",
+          "objectTypeApiName": "SocialPublicationPlan",
           "status": "ACTIVE"
         }
       ],
@@ -1191,7 +1290,7 @@
         "aliases": [],
         "apiName": "CertPrepSession",
         "datasources": [],
-        "description": "A scaffolded session for certificate preparation, encompassing domain review, personal material import, practice questions, and self-assessment.",
+        "description": "A structured session for preparing a learner toward a formal certification, including self-assessment, practice, and domain review phases.",
         "displayName": "Certificate Preparation Session",
         "icon": {
           "color": "#2D72D2",
@@ -1201,12 +1300,12 @@
         "pluralDisplayName": "",
         "primaryKey": "prepSessionId",
         "properties": {
-          "cellId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellId",
-            "rid": "ri.CertPrepSession.cellId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CertPrepSession.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1225,12 +1324,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "domainReviewCompleted": {
+          "currentPhase": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "DomainReviewCompleted",
-            "rid": "ri.CertPrepSession.domainReviewCompleted",
+            "displayName": "CurrentPhase",
+            "rid": "ri.CertPrepSession.currentPhase",
             "status": {
               "type": "active"
             },
@@ -1273,24 +1372,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "learnerDid": {
+          "isReadyForReview": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "LearnerDid",
-            "rid": "ri.CertPrepSession.learnerDid",
+            "displayName": "IsReadyForReview",
+            "rid": "ri.CertPrepSession.isReadyForReview",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "practiceQuestionsCompleted": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PracticeQuestionsCompleted",
-            "rid": "ri.CertPrepSession.practiceQuestionsCompleted",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CertPrepSession.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1309,24 +1408,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "selfAssessmentScore": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SelfAssessmentScore",
-            "rid": "ri.CertPrepSession.selfAssessmentScore",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CertPrepSession.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetCertType": {
+          "sessionId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetCertType",
-            "rid": "ri.CertPrepSession.targetCertType",
+            "displayName": "SessionId",
+            "rid": "ri.CertPrepSession.sessionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.CertPrepSession.startedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetCertification": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetCertification",
+            "rid": "ri.CertPrepSession.targetCertification",
             "status": {
               "type": "active"
             },
@@ -1367,7 +1490,7 @@
     "CharterUnderstandingAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1376,10 +1499,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "supportedCells",
+          "apiName": "gatedCells",
           "cardinality": "MANY",
-          "displayName": "supportedCells",
-          "linkTypeRid": "ri.CharterUnderstandingAttestation.charter-attestation-supports-cell.CurriculumCell",
+          "displayName": "gatedCells",
+          "linkTypeRid": "ri.CharterUnderstandingAttestation.charter-gates-cell-access.CurriculumCell",
           "objectTypeApiName": "CurriculumCell",
           "status": "ACTIVE"
         }
@@ -1388,7 +1511,7 @@
         "aliases": [],
         "apiName": "CharterUnderstandingAttestation",
         "datasources": [],
-        "description": "An attestation that a learner has understood the civics charter, conforming to the charterUnderstandingAttestation lexicon.",
+        "description": "An attestation that a learner has read and understood the civics charter governing the education actor.",
         "displayName": "Charter Understanding Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1396,14 +1519,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "charterAttestId",
+        "primaryKey": "charterAttestationId",
         "properties": {
-          "charterAttestId": {
+          "attestedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AttestedAt",
+            "rid": "ri.CharterUnderstandingAttestation.attestedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CharterAttestId",
-            "rid": "ri.CharterUnderstandingAttestation.charterAttestId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CharterUnderstandingAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "charterAttestationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CharterAttestationId",
+            "rid": "ri.CharterUnderstandingAttestation.charterAttestationId",
             "status": {
               "type": "active"
             },
@@ -1470,12 +1617,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCurrent": {
+          "isValid": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCurrent",
-            "rid": "ri.CharterUnderstandingAttestation.isCurrent",
+            "displayName": "IsValid",
+            "rid": "ri.CharterUnderstandingAttestation.isValid",
             "status": {
               "type": "active"
             },
@@ -1494,12 +1641,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "understoodAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "UnderstoodAt",
-            "rid": "ri.CharterUnderstandingAttestation.understoodAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CharterUnderstandingAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CharterUnderstandingAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1533,14 +1692,14 @@
         },
         "rid": "ri.CharterUnderstandingAttestation",
         "status": "ACTIVE",
-        "titleProperty": "charterAttestId"
+        "titleProperty": "charterAttestationId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CurriculumCell": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1557,20 +1716,30 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "prepSessions",
-          "cardinality": "MANY",
-          "displayName": "prepSessions",
-          "linkTypeRid": "ri.CurriculumCell.cell-governs-cert-prep.CertPrepSession",
-          "objectTypeApiName": "CertPrepSession",
+          "apiName": "gatingAttestation",
+          "cardinality": "ONE",
+          "displayName": "gatingAttestation",
+          "foreignKeyPropertyApiName": "charterAttestationId",
+          "linkTypeRid": "ri.CharterUnderstandingAttestation.charter-gates-cell-access.CurriculumCell",
+          "objectTypeApiName": "CharterUnderstandingAttestation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "attestation",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "attestation",
-          "foreignKeyPropertyApiName": "charterAttestId",
-          "linkTypeRid": "ri.CharterUnderstandingAttestation.charter-attestation-supports-cell.CurriculumCell",
-          "objectTypeApiName": "CharterUnderstandingAttestation",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.manabi-education-ontology-to-repository-anchor.CurriculumCell",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.manabi-education-ontology-to-canonical-parent.CurriculumCell",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1578,7 +1747,7 @@
         "aliases": [],
         "apiName": "CurriculumCell",
         "datasources": [],
-        "description": "A self-contained learning domain (literacy, numeracy, civics, vocational, lifelong inquiry, cert-prep) governed by a cell declaration in contracts/cells/.",
+        "description": "A self-contained learning domain (literacy, numeracy, civics, vocational, lifelong inquiry) within the manabi education actor.",
         "displayName": "Curriculum Cell",
         "icon": {
           "color": "#2D72D2",
@@ -1588,6 +1757,30 @@
         "pluralDisplayName": "",
         "primaryKey": "cellId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CurriculumCell.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cellCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CellCategory",
+            "rid": "ri.CurriculumCell.cellCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "cellId": {
             "dataType": {
               "type": "string"
@@ -1612,12 +1805,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "charterAttestId": {
+          "charterAttestationId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CharterAttestId",
-            "rid": "ri.CurriculumCell.charterAttestId",
+            "displayName": "CharterAttestationId",
+            "rid": "ri.CurriculumCell.charterAttestationId",
             "status": {
               "type": "active"
             },
@@ -1630,18 +1823,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CurriculumCell.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "domainCategory": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DomainCategory",
-            "rid": "ri.CurriculumCell.domainCategory",
             "status": {
               "type": "active"
             },
@@ -1708,6 +1889,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CurriculumCell.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CurriculumCell.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1742,7 +1947,7 @@
     "LearnerSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1763,16 +1968,16 @@
           "apiName": "attestations",
           "cardinality": "MANY",
           "displayName": "attestations",
-          "linkTypeRid": "ri.LearnerSession.session-produces-attestation.SkillAttestation",
+          "linkTypeRid": "ri.LearnerSession.session-yields-attestation.SkillAttestation",
           "objectTypeApiName": "SkillAttestation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "publicationPlans",
+          "apiName": "prepSessions",
           "cardinality": "MANY",
-          "displayName": "publicationPlans",
-          "linkTypeRid": "ri.LearnerSession.session-feeds-publication.SocialPublicationPlan",
-          "objectTypeApiName": "SocialPublicationPlan",
+          "displayName": "prepSessions",
+          "linkTypeRid": "ri.LearnerSession.session-feeds-cert-prep.CertPrepSession",
+          "objectTypeApiName": "CertPrepSession",
           "status": "ACTIVE"
         }
       ],
@@ -1780,7 +1985,7 @@
         "aliases": [],
         "apiName": "LearnerSession",
         "datasources": [],
-        "description": "A time-bounded learning interaction within a curriculum cell, tracked via learningSessionAttestation lexicon.",
+        "description": "A time-bounded learning session opened by a learner within a curriculum cell, tracking progress and engagement.",
         "displayName": "Learner Session",
         "icon": {
           "color": "#2D72D2",
@@ -1790,6 +1995,18 @@
         "pluralDisplayName": "",
         "primaryKey": "sessionId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LearnerSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "cellId": {
             "dataType": {
               "type": "string"
@@ -1802,12 +2019,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "completionStatus": {
+          "closedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "CompletionStatus",
-            "rid": "ri.LearnerSession.completionStatus",
+            "displayName": "ClosedAt",
+            "rid": "ri.LearnerSession.closedAt",
             "status": {
               "type": "active"
             },
@@ -1826,18 +2043,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "durationMinutes": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DurationMinutes",
-            "rid": "ri.LearnerSession.durationMinutes",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1850,12 +2055,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "endedAt": {
+          "engagementScore": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "EndedAt",
-            "rid": "ri.LearnerSession.endedAt",
+            "displayName": "EngagementScore",
+            "rid": "ri.LearnerSession.engagementScore",
             "status": {
               "type": "active"
             },
@@ -1886,12 +2091,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isCompleted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCompleted",
+            "rid": "ri.LearnerSession.isCompleted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "learnerDid": {
             "dataType": {
               "type": "string"
             },
             "displayName": "LearnerDid",
             "rid": "ri.LearnerSession.learnerDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LearnerSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LearnerSession.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1956,7 +2197,7 @@
     "SkillAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1969,7 +2210,7 @@
           "cardinality": "ONE",
           "displayName": "sourceSession",
           "foreignKeyPropertyApiName": "sessionId",
-          "linkTypeRid": "ri.LearnerSession.session-produces-attestation.SkillAttestation",
+          "linkTypeRid": "ri.LearnerSession.session-yields-attestation.SkillAttestation",
           "objectTypeApiName": "LearnerSession",
           "status": "ACTIVE"
         }
@@ -1978,7 +2219,7 @@
         "aliases": [],
         "apiName": "SkillAttestation",
         "datasources": [],
-        "description": "A verified attestation of skill mastery within a domain, conforming to the skillAttestation lexicon.",
+        "description": "A cryptographically verifiable attestation of a specific skill mastered by a learner, issued upon session completion.",
         "displayName": "Skill Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1994,6 +2235,18 @@
             },
             "displayName": "AttestationId",
             "rid": "ri.SkillAttestation.attestationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SkillAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2048,18 +2301,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsVerified",
-            "rid": "ri.SkillAttestation.isVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "issuedAt": {
             "dataType": {
               "type": "timestamp"
@@ -2072,24 +2313,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "learnerDid": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LearnerDid",
-            "rid": "ri.SkillAttestation.learnerDid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SkillAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "masteryLevel": {
+          "proficiencyLevel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MasteryLevel",
-            "rid": "ri.SkillAttestation.masteryLevel",
+            "displayName": "ProficiencyLevel",
+            "rid": "ri.SkillAttestation.proficiencyLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SkillAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2108,12 +2361,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "skillDomain": {
+          "skillName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SkillDomain",
-            "rid": "ri.SkillAttestation.skillDomain",
+            "displayName": "SkillName",
+            "rid": "ri.SkillAttestation.skillName",
             "status": {
               "type": "active"
             },
@@ -2154,7 +2407,7 @@
     "SocialPublicationPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2163,12 +2416,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceSession",
+          "apiName": "prepSession",
           "cardinality": "ONE",
-          "displayName": "sourceSession",
-          "foreignKeyPropertyApiName": "sessionId",
-          "linkTypeRid": "ri.LearnerSession.session-feeds-publication.SocialPublicationPlan",
-          "objectTypeApiName": "LearnerSession",
+          "displayName": "prepSession",
+          "foreignKeyPropertyApiName": "prepSessionId",
+          "linkTypeRid": "ri.CertPrepSession.cert-prep-triggers-publication.SocialPublicationPlan",
+          "objectTypeApiName": "CertPrepSession",
           "status": "ACTIVE"
         }
       ],
@@ -2176,7 +2429,7 @@
         "aliases": [],
         "apiName": "SocialPublicationPlan",
         "datasources": [],
-        "description": "A state machine for planning and gating social publication of learning artifacts, subject to privacy and anti-addiction review.",
+        "description": "A governance-gated plan for publishing learner achievements or curriculum content to social channels, subject to privacy and review gates.",
         "displayName": "Social Publication Plan",
         "icon": {
           "color": "#2D72D2",
@@ -2186,24 +2439,24 @@
         "pluralDisplayName": "",
         "primaryKey": "planId",
         "properties": {
-          "antiAddictionGatePassed": {
+          "approvedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "AntiAddictionGatePassed",
-            "rid": "ri.SocialPublicationPlan.antiAddictionGatePassed",
+            "displayName": "ApprovedAt",
+            "rid": "ri.SocialPublicationPlan.approvedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "artifactType": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactType",
-            "rid": "ri.SocialPublicationPlan.artifactType",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPublicationPlan.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2216,18 +2469,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.SocialPublicationPlan.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "currentState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CurrentState",
-            "rid": "ri.SocialPublicationPlan.currentState",
             "status": {
               "type": "active"
             },
@@ -2270,12 +2511,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "learnerDid": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LearnerDid",
-            "rid": "ri.SocialPublicationPlan.learnerDid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPublicationPlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2294,24 +2535,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "privacyGatePassed": {
+          "plannedContent": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "PrivacyGatePassed",
-            "rid": "ri.SocialPublicationPlan.privacyGatePassed",
+            "displayName": "PlannedContent",
+            "rid": "ri.SocialPublicationPlan.plannedContent",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionId": {
+          "prepSessionId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionId",
-            "rid": "ri.SocialPublicationPlan.sessionId",
+            "displayName": "PrepSessionId",
+            "rid": "ri.SocialPublicationPlan.prepSessionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPublicationPlan.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmittedAt",
+            "rid": "ri.SocialPublicationPlan.submittedAt",
             "status": {
               "type": "active"
             },
@@ -2348,54 +2613,176 @@
         "titleProperty": "planId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "manabiEducationOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "manabiEducationOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.manabi-education-ontology-to-repository-anchor.CurriculumCell",
+          "objectTypeApiName": "CurriculumCell",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "manabiEducationOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "manabiEducationOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.manabi-education-ontology-to-canonical-parent.CurriculumCell",
+          "objectTypeApiName": "CurriculumCell",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiManabi",
-    "description": "A Palantir Foundry ontology for the manabi lifelong-learning actor, modeling curriculum cells, learner sessions, skill attestations, certificate preparation, and social publication planning within the",
+    "description": "Governed ontology for the manabi lifelong-learning actor, covering curriculum cells, learner sessions, skill attestations, certificate-preparation sessions, and social publication plans.",
     "displayName": "Manabi Education Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-manabi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

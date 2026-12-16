@@ -17,6 +17,12 @@ export namespace issueSkillAttestation {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -44,25 +50,25 @@ export namespace issueSkillAttestation {
     issuedAt: {
       displayName: 'IssuedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    learnerDid: {
-      displayName: 'LearnerDid';
+    proficiencyLevel: {
+      displayName: 'ProficiencyLevel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    masteryLevel: {
-      displayName: 'MasteryLevel';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     sessionId: {
@@ -71,8 +77,8 @@ export namespace issueSkillAttestation {
       nullable: true;
       type: 'string';
     };
-    skillDomain: {
-      displayName: 'SkillDomain';
+    skillName: {
+      displayName: 'SkillName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,10 +98,12 @@ export namespace issueSkillAttestation {
   };
 
   /**
-   * Issues a new skill attestation for a learner based on completed session evidence.
+   * Issues a skill attestation for a learner upon successful completion of a learning session.
    */
   export interface Params {
     readonly attestationId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,17 +113,17 @@ export namespace issueSkillAttestation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly learnerDid: ActionParam.PrimitiveType<'string'>;
+    readonly proficiencyLevel: ActionParam.PrimitiveType<'string'>;
 
-    readonly masteryLevel: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sessionId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly skillDomain: ActionParam.PrimitiveType<'string'>;
+    readonly skillName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace issueSkillAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issues a new skill attestation for a learner based on completed session evidence.
+     * Issues a skill attestation for a learner upon successful completion of a learning session.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueSkillAttestation.Params,
@@ -140,30 +148,31 @@ export namespace issueSkillAttestation {
 }
 
 /**
- * Issues a new skill attestation for a learner based on completed session evidence.
+ * Issues a skill attestation for a learner upon successful completion of a learning session.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} attestationId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} learnerDid
- * @param {ActionParam.PrimitiveType<"string">} masteryLevel
+ * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} proficiencyLevel
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [sessionId]
- * @param {ActionParam.PrimitiveType<"string">} skillDomain
+ * @param {ActionParam.PrimitiveType<"string">} skillName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface issueSkillAttestation extends ActionDefinition<issueSkillAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueSkillAttestation';
-    description: 'Issues a new skill attestation for a learner based on completed session evidence.';
+    description: 'Issues a skill attestation for a learner upon successful completion of a learning session.';
     displayName: 'Issue Skill Attestation';
     modifiedEntities: {
       SkillAttestation: {

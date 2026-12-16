@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { LearnerSession } from './LearnerSession.js';
-import type { CertPrepSession } from './CertPrepSession.js';
 import type { CharterUnderstandingAttestation } from './CharterUnderstandingAttestation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +20,42 @@ import type {
 
 export namespace CurriculumCell {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'cellCategory'
     | 'cellId'
     | 'cellName'
-    | 'charterAttestId'
+    | 'charterAttestationId'
     | 'createdAt'
-    | 'domainCategory'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
     | 'lastModified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly attestation: $SingleLinkAccessor<CharterUnderstandingAttestation>;
-    readonly prepSessions: CertPrepSession.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly gatingAttestation: $SingleLinkAccessor<CharterUnderstandingAttestation>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly sessions: LearnerSession.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CellCategory'
+     */
+    readonly cellCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,21 +71,15 @@ export namespace CurriculumCell {
     /**
      *   property status: active
      *
-     *   display name: 'CharterAttestId'
+     *   display name: 'CharterAttestationId'
      */
-    readonly charterAttestId: $PropType['string'] | undefined;
+    readonly charterAttestationId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DomainCategory'
-     */
-    readonly domainCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,6 +110,18 @@ export namespace CurriculumCell {
      *   display name: 'LastModified'
      */
     readonly lastModified: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +164,7 @@ export interface CurriculumCell extends $ObjectTypeDefinition {
     strictProps: CurriculumCell.StrictProps;
     requiredProps: 'cellId';
     apiName: 'CurriculumCell';
-    description: 'A self-contained learning domain (literacy, numeracy, civics, vocational, lifelong inquiry, cert-prep) governed by a cell declaration in contracts/cells/.';
+    description: 'A self-contained learning domain (literacy, numeracy, civics, vocational, lifelong inquiry) within the manabi education actor.';
     displayName: 'Curriculum Cell';
     icon: {
       type: 'blueprint';
@@ -150,20 +173,33 @@ export interface CurriculumCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attestation: $ObjectMetadata.Link<CharterUnderstandingAttestation, false>;
-      prepSessions: $ObjectMetadata.Link<CertPrepSession, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      gatingAttestation: $ObjectMetadata.Link<CharterUnderstandingAttestation, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       sessions: $ObjectMetadata.Link<LearnerSession, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'cellId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CellCategory'
+       */
+      cellCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,21 +215,15 @@ export interface CurriculumCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CharterAttestId'
+       *   display name: 'CharterAttestationId'
        */
-      charterAttestId: $PropertyDef<'string', 'nullable', 'single'>;
+      charterAttestationId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DomainCategory'
-       */
-      domainCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,6 +254,18 @@ export interface CurriculumCell extends $ObjectTypeDefinition {
        *   display name: 'LastModified'
        */
       lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

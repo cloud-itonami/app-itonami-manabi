@@ -15,7 +15,9 @@ export {
   CertPrepSession,
   CharterUnderstandingAttestation,
   CurriculumCell,
+  RepositoryAnchor,
   LearnerSession,
+  SekaiShushuDomain,
   SkillAttestation,
   SocialPublicationPlan,
 } from './ontology/objects.js';

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LearnerSession } from './LearnerSession.js';
+import type { CertPrepSession } from './CertPrepSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,49 +17,44 @@ import type {
 
 export namespace SocialPublicationPlan {
   export type PropertyKeys =
-    | 'antiAddictionGatePassed'
-    | 'artifactType'
+    | 'approvedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentState'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'learnerDid'
+    | 'ontologyVerificationState'
     | 'planId'
-    | 'privacyGatePassed'
-    | 'sessionId'
+    | 'plannedContent'
+    | 'prepSessionId'
+    | 'repositoryAnchorId'
+    | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceSession: $SingleLinkAccessor<LearnerSession>;
+    readonly prepSession: $SingleLinkAccessor<CertPrepSession>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AntiAddictionGatePassed'
+     *   display name: 'ApprovedAt'
      */
-    readonly antiAddictionGatePassed: $PropType['boolean'] | undefined;
+    readonly approvedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artifactType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CurrentState'
-     */
-    readonly currentState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,9 +76,9 @@ export namespace SocialPublicationPlan {
     /**
      *   property status: active
      *
-     *   display name: 'LearnerDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly learnerDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +88,27 @@ export namespace SocialPublicationPlan {
     /**
      *   property status: active
      *
-     *   display name: 'PrivacyGatePassed'
+     *   display name: 'PlannedContent'
      */
-    readonly privacyGatePassed: $PropType['boolean'] | undefined;
+    readonly plannedContent: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'PrepSessionId'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly prepSessionId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmittedAt'
+     */
+    readonly submittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +151,7 @@ export interface SocialPublicationPlan extends $ObjectTypeDefinition {
     strictProps: SocialPublicationPlan.StrictProps;
     requiredProps: 'planId';
     apiName: 'SocialPublicationPlan';
-    description: 'A state machine for planning and gating social publication of learning artifacts, subject to privacy and anti-addiction review.';
+    description: 'A governance-gated plan for publishing learner achievements or curriculum content to social channels, subject to privacy and review gates.';
     displayName: 'Social Publication Plan';
     icon: {
       type: 'blueprint';
@@ -153,13 +160,13 @@ export interface SocialPublicationPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceSession: $ObjectMetadata.Link<LearnerSession, false>;
+      prepSession: $ObjectMetadata.Link<CertPrepSession, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'planId';
@@ -168,27 +175,21 @@ export interface SocialPublicationPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AntiAddictionGatePassed'
+       *   display name: 'ApprovedAt'
        */
-      antiAddictionGatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactType'
+       *   display name: 'CanonicalTargetId'
        */
-      artifactType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CurrentState'
-       */
-      currentState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,9 +211,9 @@ export interface SocialPublicationPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LearnerDid'
+       *   display name: 'OntologyVerificationState'
        */
-      learnerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +223,27 @@ export interface SocialPublicationPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PrivacyGatePassed'
+       *   display name: 'PlannedContent'
        */
-      privacyGatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      plannedContent: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'PrepSessionId'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      prepSessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmittedAt'
+       */
+      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

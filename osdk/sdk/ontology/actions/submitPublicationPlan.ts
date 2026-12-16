@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitPublicationPlan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    antiAddictionGatePassed: {
-      displayName: 'AntiAddictionGatePassed';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    artifactType: {
-      displayName: 'ArtifactType';
+    approvedAt: {
+      displayName: 'ApprovedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -28,12 +28,6 @@ export namespace submitPublicationPlan {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    currentState: {
-      displayName: 'CurrentState';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,10 +47,10 @@ export namespace submitPublicationPlan {
       nullable: false;
       type: 'string';
     };
-    learnerDid: {
-      displayName: 'LearnerDid';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     planId: {
@@ -65,17 +59,29 @@ export namespace submitPublicationPlan {
       nullable: false;
       type: 'string';
     };
-    privacyGatePassed: {
-      displayName: 'PrivacyGatePassed';
+    plannedContent: {
+      displayName: 'PlannedContent';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'string';
     };
-    sessionId: {
-      displayName: 'SessionId';
+    prepSessionId: {
+      displayName: 'PrepSessionId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    submittedAt: {
+      displayName: 'SubmittedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,16 +98,14 @@ export namespace submitPublicationPlan {
   };
 
   /**
-   * Submits a social publication plan for review, transitioning state from draft to pending_review.
+   * Submits a social publication plan for governance review, recording submission timestamp.
    */
   export interface Params {
-    readonly antiAddictionGatePassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly approvedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly artifactType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly currentState: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,13 +113,17 @@ export namespace submitPublicationPlan {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly learnerDid: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly planId: ActionParam.PrimitiveType<'string'>;
 
-    readonly privacyGatePassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly plannedContent: ActionParam.PrimitiveType<'string'>;
 
-    readonly sessionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly prepSessionId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace submitPublicationPlan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submits a social publication plan for review, transitioning state from draft to pending_review.
+     * Submits a social publication plan for governance review, recording submission timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitPublicationPlan.Params,
@@ -140,30 +148,31 @@ export namespace submitPublicationPlan {
 }
 
 /**
- * Submits a social publication plan for review, transitioning state from draft to pending_review.
+ * Submits a social publication plan for governance review, recording submission timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [antiAddictionGatePassed]
- * @param {ActionParam.PrimitiveType<"string">} artifactType
+ * @param {ActionParam.PrimitiveType<"timestamp">} approvedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} currentState
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} learnerDid
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} planId
- * @param {ActionParam.PrimitiveType<"boolean">} [privacyGatePassed]
- * @param {ActionParam.PrimitiveType<"string">} [sessionId]
+ * @param {ActionParam.PrimitiveType<"string">} plannedContent
+ * @param {ActionParam.PrimitiveType<"string">} [prepSessionId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitPublicationPlan extends ActionDefinition<submitPublicationPlan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitPublicationPlan';
-    description: 'Submits a social publication plan for review, transitioning state from draft to pending_review.';
+    description: 'Submits a social publication plan for governance review, recording submission timestamp.';
     displayName: 'Submit Publication Plan';
     modifiedEntities: {
       SocialPublicationPlan: {
